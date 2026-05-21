@@ -67,7 +67,9 @@ async def main() -> None:
     opts = {}
     if settings.redis.dsn is not None:
         opts |= {
-            "client": RedisStorageClient(connection_string=settings.redis.dsn),
+            "client": await RedisStorageClient(
+                connection_string=settings.redis.dsn
+            ).create_rq_client(),
             "id": "redis-crawler",
             "name": "local",
         }
