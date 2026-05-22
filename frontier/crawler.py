@@ -5,7 +5,6 @@ from crawlee.crawlers import (
     AbstractHttpCrawler,
     BeautifulSoupCrawler,
     BeautifulSoupCrawlingContext,
-    ParsedHttpCrawlingContext,
 )
 from crawlee.http_clients import CurlImpersonateHttpClient
 from crawlee.storage_clients import RedisStorageClient
@@ -14,7 +13,7 @@ from crawlee.storages import RequestQueue
 from frontier.settings import settings
 
 
-class CzechNationalBankCrawler[CrawlerContext: ParsedHttpCrawlingContext]:
+class CzechNationalBankCrawler:
     LABEL = "czech national bank"
     CNB_AJAX_TPL_URL: ClassVar[str] = (
         "https://www.cnb.cz/system/modules/org.opencms.apollo/elements/list-ajax.jsp?contentpath=/cs/.content/lists/l_00008.xml&page={page}"
