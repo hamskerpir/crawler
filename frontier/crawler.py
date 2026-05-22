@@ -43,7 +43,7 @@ class CzechNationalBankCrawler:
 
     @staticmethod
     async def handler(context: BeautifulSoupCrawlingContext) -> None:
-        context.log.info(f"Processing {context.request.url}")
+        context.log.debug(f"Processing {context.request.url}")
         state: CzechNationalBankCrawler.State = await context.use_state({"page": 1})
         # enqueue articles
         await context.enqueue_links(
